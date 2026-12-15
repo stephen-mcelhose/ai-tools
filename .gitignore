@@ -1,0 +1,6 @@
+.DS_Store
+.agents/
+*.out
+*.test
+dist/
+bin/
