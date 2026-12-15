@@ -1,0 +1,35 @@
+# Generic issue-tracking configuration
+repo: owner/repo
+source: my-service
+environment: nonprod
+
+# Deterministic deduplication label: <label_prefix>:fingerprint:<cluster_id>
+label_prefix: errors
+title_prefix: "[ERR]"
+labels:
+  - bug
+  - automated
+
+# Optional custom Go text/template file (uses built-in slot template when omitted)
+# template_file: ./issue.tmpl
+
+# Deduplication behavior
+semantic_search: true
+semantic_limit: 5
+comment_on_hit: false
+dry_run: false
+
+# Optional default values for well-known or custom slots
+default_slots:
+  expected: "Operation succeeds without error."
+
+# Optional Step 5: GitHub Projects v2 decoration (uses gh project item-add / item-edit)
+# Requires `gh auth refresh -s project`
+project:
+  owner: my-org
+  number: 1
+  fields:
+    - name: Status
+      value: Needs Grooming
+    - name: Priority
+      value: P2
